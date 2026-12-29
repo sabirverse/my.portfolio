@@ -908,6 +908,8 @@ footer small { font-size: 10px; color: #a9a9a9; letter-spacing: .04em; }
       var orbs = $$('.orb', stage).filter(function (o) { return o.offsetWidth; });
       var half = orbs.reduce(function (m, o) { return Math.max(m, o.offsetWidth / 2); }, 0);
       var rx = Math.min(w * 0.6, hero.clientWidth - (stage.offsetLeft + w / 2) - half - 4), ry = h * 0.37;
+      var room = hero.clientWidth - (stage.offsetLeft + w / 2) - 4;
+      rx = ry = Math.max(0, Math.min(Math.max(rx, ry), room / 1.2));
       if (!still && !(window.matchMedia('(hover: hover)').matches && $('.orb .in:hover', stage))) angle += dt * 0.00022;
       orbs.forEach(function (o, i) {
         var a = angle + i * 2 * Math.PI / orbs.length;
